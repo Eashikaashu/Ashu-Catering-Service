@@ -589,3 +589,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 body.inner-page .site-header { position: absolute; background: linear-gradient(rgba(5,28,43,.6), rgba(5,28,43,.12)); border-bottom: 1px solid rgba(255,255,255,.25); }
 body.inner-page .page-hero { min-height: 490px; padding-top: 170px; }
 @media (max-width: 680px) { body.inner-page .page-hero { min-height: 430px; padding-top: 140px; } }
+
+/* Same reading size everywhere; no text below 12px */
+.occasion-bottom > span, .brand-name, .footer-brand span, .brand-name span { font-size: 12px; }
+.service-card p, .menu-item p, .promise-grid p, .standard-item p, .standards-note, .occasion-heading > p { font-size: 15px; line-height: 1.8; }
+.service-card p a { color: var(--rust); text-decoration: underline; }
+.occasion-card .occasion-card-copy > span { font-size: 13px; }
