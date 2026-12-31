@@ -584,3 +584,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .occasion-card:hover img, .gallery-photo:hover img { transform: scale(1.05); }
   .gallery-photo { overflow: hidden; }
 }
+
+/* Inner pages: see-through header over the photo, like the homepage */
+body.inner-page .site-header { position: absolute; background: linear-gradient(rgba(5,28,43,.6), rgba(5,28,43,.12)); border-bottom: 1px solid rgba(255,255,255,.25); }
+body.inner-page .page-hero { min-height: 490px; padding-top: 170px; }
+@media (max-width: 680px) { body.inner-page .page-hero { min-height: 430px; padding-top: 140px; } }
