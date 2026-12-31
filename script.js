@@ -174,18 +174,26 @@ if ("IntersectionObserver" in window && !reduceMotion.matches) {
 (() => {
   const form = document.querySelector("#enquiry-form");
   if (!form) return;
+  const dateField = form.querySelector("#event-date");
+  if (dateField) {
+    const now = new Date();
+    dateField.min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+  }
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const values = new FormData(form);
     const lines = [
-      "Hello Ashu Catering Service! I'd like to enquire about catering.",
+      "Hello Ashu Catering Service! I'd like to enquire about an event.",
       "",
+      "Name: " + (values.get("customerName") || "Not specified"),
       "Event: " + (values.get("eventType") || "Not specified"),
       "Preferred date: " + (values.get("eventDate") || "Flexible / not specified"),
+      "Time: " + (values.get("eventTime") || "Not specified"),
       "Venue / area: " + (values.get("eventLocation") || "Not specified"),
       "Estimated guests: " + (values.get("guestCount") || "Not specified"),
-      "Menu preferences / dietary needs: " + (values.get("menuNeeds") || "Would like to discuss")
+      "Services needed: " + (values.getAll("services").join(", ") || "Would like to discuss"),
+      "Details: " + (values.get("menuNeeds") || "Would like to discuss")
     ];
     window.open("https://wa.me/94775878800?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
   });
