@@ -1,3 +1,13 @@
+/* Keep addresses clean: /about instead of /about.html */
+if (/\.html$/.test(location.pathname)) {
+  history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
+}
+
+/* Show clean addresses: /about instead of /about.html */
+if (/\.html$/.test(location.pathname) && location.protocol.startsWith("http")) {
+  history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
+}
+
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
 
@@ -59,6 +69,13 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let currentSlide = 0;
 let slideshowTimer;
 
+/* Load the other hero photos only after the page is ready. */
+window.addEventListener("load", () => {
+  document.querySelectorAll(".hero-slide[data-image]").forEach((slide) => {
+    slide.style.setProperty("--slide-image", `url('${slide.dataset.image}')`);
+  });
+});
+
 function showHeroSlide(index) {
   if (!heroSlides.length) return;
   currentSlide = (index + heroSlides.length) % heroSlides.length;
@@ -105,9 +122,13 @@ if (heroSlides.length) {
 /* Reveal content as sections enter the viewport. */
 if ("IntersectionObserver" in window && !reduceMotion.matches) {
   const revealTargets = document.querySelectorAll(
-    ".intro-visual, .intro-copy, .section-heading, .service-card, .quote-band > *, .gallery-item, .contact-text, .contact-action"
+    ".service-card, .experience-image, .experience-copy, .occasion-heading, .occasion-card, .standards-intro, .standard-item, .standards-signoff, .faq-section h2, .faq-list details, .gallery-photo, .menu-preview-card, .menu-item, .promise-grid article, .contact-card, .facebook-gallery-callout"
   );
-  revealTargets.forEach((item) => item.classList.add("reveal-ready"));
+  revealTargets.forEach((item) => {
+    const siblings = [...item.parentElement.children].filter((el) => el.className === item.className);
+    item.style.setProperty("--reveal-delay", `${(siblings.indexOf(item) % 4) * 90}ms`);
+    item.classList.add("reveal-ready");
+  });
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -120,33 +141,7 @@ if ("IntersectionObserver" in window && !reduceMotion.matches) {
 }
 
 
-// Hide the short blue circular loader used on inner pages.
-(() => {
-  const loader = document.getElementById('page-loader');
-  if (!loader) return;
-  const hideLoader = () => {
-    window.setTimeout(() => loader.classList.add('is-hidden'), 500);
-    window.setTimeout(() => loader.remove(), 650);
-  };
-  if (document.readyState === 'complete') hideLoader();
-  else window.addEventListener('load', hideLoader, { once: true });
-  window.setTimeout(hideLoader, 250);
-})();
 
-// Show the delivery-truck splash screen only on the homepage, where its markup exists.
-(() => {
-  const loader = document.getElementById('cooking-loader');
-  if (!loader) return;
-
-  const hideCookingLoader = () => {
-    window.setTimeout(() => loader.classList.add('is-hidden'), 500);
-    window.setTimeout(() => loader.remove(), 750);
-  };
-  if (document.readyState === 'complete') hideCookingLoader();
-  else window.addEventListener('load', hideCookingLoader, { once: true });
-  // Fallback for slow image/network loads.
-  window.setTimeout(hideCookingLoader, 500);
-})();
 
 
 // Gallery lightbox: open an image for a larger view and close with Escape/backdrop.
